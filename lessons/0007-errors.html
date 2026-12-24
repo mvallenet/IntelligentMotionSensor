@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 · Count the errors</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <header>Evidence / 07 <a href="../reference/field-guide.html">Field guide</a></header>
+  <main>
+    <h1>Which reps did the band miss?</h1>
+    <p>Suppose a reviewer flags four reps for forward swing. A detector catches three of them and also flags two clear reps. Putting the reviewer in rows and the detector in columns gives a <strong>confusion matrix</strong>.</p>
+    <figure>
+      <table>
+        <thead><tr><th scope="col">Video ↓</th><th scope="col">Band: flag</th><th scope="col">Band: clear</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Flag</th><td><strong>3</strong> caught</td><td>1 missed</td></tr>
+          <tr><th scope="row">Clear</th><td>2 false alarms</td><td><strong>6</strong> cleared</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Fictional 12-rep set. The diagonal counts agreements. Always identify which source supplied the reference labels.</figcaption>
+    </figure>
+    <p><strong>Sensitivity:</strong> among the four video flags, the detector caught 3/4. <strong>Accuracy:</strong> among all twelve reps, it agreed with video on 9/12. Both happen to equal 75% here.</p>
+    <section>
+      <h2>When the band flashes a warning, how often does the reviewer agree? This is precision.</h2>
+      <details name="answer"><summary>Three of four</summary><p>Four is the number of video flags. For precision, restrict the calculation to the first prediction column.</p></details>
+      <details name="answer"><summary>Three of five</summary><p>Yes. Five warnings include three correct flags and two false alarms. Precision is 60%.</p></details>
+      <details name="answer"><summary>Nine of twelve</summary><p>That includes six correct clears. Which column contains only the warnings?</p></details>
+    </section>
+  </main>
+  <footer>
+    <p>Inspect <a href="https://hcistudio.org/publication/karolus2021facilitating/karolus2021facilitating.pdf">FitBack, Figure 5</a> and the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html">matrix convention</a>. Ask your tutor how to read a row-normalized figure without the original counts.</p>
+    <nav><a href="0006-relative-motion.html">← 06 · Motion</a><a href="../research/evidence/exercice01/README.md">Practice R01</a><a href="0008-diy.html">08 · DIY →</a></nav>
+  </footer>
+</body>
+</html>

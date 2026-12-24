@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 · RMS and window size</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <header>Surface EMG / 03 <a href="../reference/field-guide.html">Field guide</a></header>
+  <main>
+    <h1>Two signals average to zero.</h1>
+    <p>Look at the excursions on either side of the dashed line. Can you describe the change with one number per half?</p>
+    <figure>
+      <svg viewBox="0 0 390 164" role="img" aria-label="Eight synthetic samples in order. The first four alternate between plus and minus one microvolt, the last four between plus and minus three microvolts.">
+        <g fill="none" stroke="currentColor">
+          <path d="M62 75H378M62 10V140"/>
+          <path d="M220 10V140" stroke-dasharray="4 5"/>
+          <path class="signal" d="M80 75V55M120 75V95M160 75V55M200 75V95" stroke-width="6"/>
+          <path class="load" d="M240 75V15M280 75V135M320 75V15M360 75V135" stroke-width="6"/>
+        </g>
+        <text x="5" y="21">+3 µV</text><text x="42" y="81">0</text><text x="5" y="140">−3 µV</text>
+        <text class="signal" x="85" y="159">Samples 1–4</text><text class="load" x="246" y="159">Samples 5–8</text>
+      </svg>
+      <figcaption>Synthetic, centered samples: +1, −1, +1, −1 | +3, −3, +3, −3 µV. Each window contains four observations.</figcaption>
+    </figure>
+    <p>Use the <strong>root mean square</strong>: square each sample, take the mean of those squares, then take the square root. Opposite signs no longer cancel. The first window gives √1 = 1 µV. The second gives √9 = 3 µV.</p>
+    <section>
+      <h2>Which RMS describes all eight samples together?</h2>
+      <details name="answer"><summary>About 2.24 µV</summary><p>Yes. The mean square is (4 × 1 + 4 × 9) ÷ 8 = 5. Its square root is about 2.24. One number hides where the jump happened.</p></details>
+      <details name="answer"><summary>About 2.00 µV</summary><p>That is the mean absolute value here. For RMS, average the squared samples before taking a square root.</p></details>
+      <details name="answer"><summary>About 5.00 µV</summary><p>You found the mean square in µV². Take its square root to return to µV.</p></details>
+    </section>
+  </main>
+  <footer>
+    <p>Inspect the raw and rectified traces in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7594523/">McManus et al., Figure 11</a>. Ask your tutor what a longer window would do near the start of a curl.</p>
+    <nav><a href="0002-local-voltage.html">← 02 · Voltage</a><a href="../research/semg/exercice02/README.md">Practice E02</a><a href="0004-reference.html">04 · Reference →</a></nav>
+  </footer>
+</body>
+</html>

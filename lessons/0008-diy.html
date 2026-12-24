@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>08 · What reaches the logger?</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <header>DIY design / 08 <a href="../reference/field-guide.html">Field guide</a></header>
+  <main>
+    <h1>What reaches the logger?</h1>
+    <p>Choosing a module output changes which questions you can revisit. A logger downstream of smoothing may never see a brief spike. Look at these two possible inputs to a simple processing chain.</p>
+    <figure>
+      <table>
+        <thead><tr><th scope="col">Stage</th><th scope="col">Trace A</th><th scope="col">Trace B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Centered input</th><td>+2, −2</td><td>+4, 0</td></tr>
+          <tr><th scope="row">Absolute value</th><td>2, 2</td><td>4, 0</td></tr>
+          <tr><th scope="row">Two-point mean</th><td><strong>2</strong></td><td><strong>2</strong></td></tr>
+        </tbody>
+      </table>
+      <figcaption>Illustrative samples in arbitrary units from longer traces. This averaging example illustrates information loss. An actual module has its own gain and filter response.</figcaption>
+    </figure>
+    <p>Check whether the output is a conditioned waveform (RAW), a rectified signal (RECT), or a smoothed envelope (ENV). A converter records counts. To express them as an input voltage, you need its scale and the signal path’s gain, offset and processing.</p>
+    <section>
+      <h2>Which stored output lets you try different rectification methods later?</h2>
+      <details name="answer"><summary>The smoothed envelope</summary><p>Both examples end at 2. You cannot distinguish the two earlier sequences from that summary.</p></details>
+      <details name="answer"><summary>The rectified waveform</summary><p>Rectification has already discarded polarity. A positive and negative input of equal magnitude can map to the same value.</p></details>
+      <details name="answer"><summary>The signed waveform</summary><p>Yes, within its captured bandwidth and range. Document any bias, gain and filters before comparing results.</p></details>
+    </section>
+  </main>
+  <footer>
+    <p>Check the <a href="https://learn.sparkfun.com/tutorials/getting-started-with-the-myoware-20-muscle-sensor-ecosystem/myoware-20-muscle-sensor">three MyoWare outputs</a> and <a href="https://learn.sparkfun.com/tutorials/getting-started-with-the-myoware-20-muscle-sensor-ecosystem/myoware-20-wireless-shield">power warnings</a>. Keep this a paper exercise. Ask your tutor which blocks you could test without body contact.</p>
+    <nav><a href="0007-errors.html">← 07 · Errors</a><a href="../research/diy/exercice01/README.md">Practice D01</a><a href="0009-scope.html">09 · Scope →</a></nav>
+  </footer>
+</body>
+</html>

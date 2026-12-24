@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 · A loaded pause</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <header>Curl mechanics / 01 <a href="../reference/field-guide.html">Field guide</a></header>
+  <main>
+    <h1>Why is a still arm working?</h1>
+    <p>Imagine freezing a curl halfway up. Gravity keeps pulling down. Trace its line through the weight, then measure the shortest distance from your elbow to that line. This distance is the <strong>moment arm</strong> of the load.</p>
+    <figure>
+      <svg viewBox="0 0 370 174" role="img" aria-label="Side view. A vertical upper arm meets a horizontal forearm at the elbow. The weight acts downwards, 0.24 meters to the right of the elbow.">
+        <g fill="none" stroke="currentColor">
+          <path d="M56 16V101H281" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="56" cy="101" r="10" fill="var(--paper)" stroke-width="3"/>
+          <path class="signal" d="M56 55H281M56 48V62M281 48V62" stroke-width="2"/>
+          <path class="load" d="M281 25V158" stroke-dasharray="4 4"/>
+          <path class="load" d="M281 100V158M273 148L281 158L289 148" stroke-width="3"/>
+          <path d="M264 85V117M298 85V117M263 101H299" stroke-width="9"/>
+        </g>
+        <text x="34" y="136">Elbow</text>
+        <text class="signal" x="140" y="43">0.24 m</text>
+        <text class="load" x="302" y="153">25 N</text>
+      </svg>
+      <figcaption>Illustrative side view. Ignore the forearm’s own weight. The horizontal distance shrinks as the forearm approaches vertical.</figcaption>
+    </figure>
+    <p>Torque measures the turning effect about the elbow. Here gravity produces <strong>25 N × 0.24 m = 6 N·m</strong> in the extension direction. During the pause, the opposing torques balance. A sensor that only checks for rotation could miss the effort.</p>
+    <section>
+      <h2>Halve that distance. Keep the weight. What happens to the load torque?</h2>
+      <details name="answer"><summary>It stays constant.</summary><p>The force stays constant. Try multiplying it by the new distance of 0.12 m.</p></details>
+      <details name="answer"><summary>It is halved.</summary><p>Yes. The torque is now 3 N·m. The drawing alone cannot tell you how several flexors share the load.</p></details>
+      <details name="answer"><summary>It is doubled.</summary><p>That would require twice the moment arm with this weight. Check which distance got shorter.</p></details>
+    </section>
+  </main>
+  <footer>
+    <p>Inspect <a href="https://openstax.org/books/college-physics-2e/pages/9-6-forces-and-torques-in-muscles-and-joints">OpenStax, Figure 9.25</a>. Then see how <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10054060/">Coratella et al., §2.3</a> changed the loading arrangement. Ask your tutor to check the force arrow on your own sketch.</p>
+    <nav><a href="../research/muscles/exercice02/README.md">Practice M02</a><a href="0002-local-voltage.html">02 · Local voltage →</a></nav>
+  </footer>
+</body>
+</html>

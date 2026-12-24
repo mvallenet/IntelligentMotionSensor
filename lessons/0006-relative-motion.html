@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06 · Relative motion</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <header>Motion / 06 <a href="../reference/field-guide.html">Field guide</a></header>
+  <main>
+    <h1>Which two lines make the angle?</h1>
+    <p>Imagine the band can tell you exactly where the upper arm points. Cover the forearms in the drawing below. Can you tell which elbow is bent?</p>
+    <figure>
+      <svg viewBox="0 0 360 200" role="img" aria-label="Two poses have a vertical upper arm and the same band direction. In A the forearm points down. In B it points horizontally forward.">
+        <g fill="none" stroke="currentColor">
+          <path d="M66 20V100M214 20V100" stroke-width="9"/>
+          <path class="signal" d="M66 100V180M214 100H294" stroke-width="9" stroke-linecap="round"/>
+          <path class="load" d="M50 54H82M198 54H230" stroke-width="14"/>
+          <circle cx="66" cy="100" r="7" stroke-width="3" fill="var(--paper)"/>
+          <circle cx="214" cy="100" r="7" stroke-width="3" fill="var(--paper)"/>
+          <path d="M214 110V186" stroke-dasharray="4 5"/>
+          <path d="M214 132H246V100" stroke-width="2"/>
+        </g>
+        <text x="19" y="31">A</text><text x="168" y="31">B</text>
+        <text class="load" x="90" y="59">Band</text>
+        <text class="load" x="238" y="59">Band</text>
+        <text x="81" y="175">0°</text><text x="255" y="134">90°</text>
+      </svg>
+      <figcaption>Side view. The dashed line marks full extension. Elbow flexion changes by 90° in this simplified example.</figcaption>
+    </figure>
+    <p>Elbow flexion depends on the forearm <strong>relative to the upper arm</strong>. In this plane, subtract their directions measured from a common zero. A different question, such as upper-arm swing relative to the body, requires a different second line.</p>
+    <section>
+      <h2>The upper arm rotates forward 12°. The torso also rotates forward 12°. What happens to their relative angle?</h2>
+      <details name="answer"><summary>It stays unchanged.</summary><p>Yes. Both directions gained 12°, so their difference is unchanged. An upper-arm sensor alone lacks that torso comparison.</p></details>
+      <details name="answer"><summary>It gains 12°.</summary><p>That is the upper arm’s change relative to the room. Subtract the torso’s change as well.</p></details>
+      <details name="answer"><summary>It gains 24°.</summary><p>Adding magnitudes would work if they moved in opposite directions. Here both rotate forward.</p></details>
+    </section>
+  </main>
+  <footer>
+    <p>See <a href="https://www.mdpi.com/1424-8220/22/24/9850">Laidig et al., Figure 3</a> for a real two-sensor model. Ask your tutor what happens when the elbow moves out of the camera plane.</p>
+    <nav><a href="0005-sampling.html">← 05 · Sampling</a><a href="../research/motion/exercice01/README.md">Practice K01</a><a href="0007-errors.html">07 · Errors →</a></nav>
+  </footer>
+</body>
+</html>

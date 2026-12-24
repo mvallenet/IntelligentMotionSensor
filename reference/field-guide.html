@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curl band · Field guide</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <header>Curl band / Field guide <a href="pilot.html">Experiment sheet</a></header>
+  <main>
+    <h1>From elbow to readout</h1>
+    <section>
+      <h2>What moves?</h2>
+      <dl>
+        <dt>Flexion · supination</dt>
+        <dd>Flexion bends the elbow. Supination turns the palm up with the elbow bent. Biceps helps both. Brachialis and brachioradialis help flex. Triceps extends the elbow. Deltoid acts at the shoulder.</dd>
+        <dt>Concentric · isometric · eccentric</dt>
+        <dd>For a controlled curl with the upper arm fixed: the active flexors shorten during lifting, hold length at the pause and lengthen during lowering.</dd>
+        <dt>External torque (N·m)</dt>
+        <dd>Force (N) × perpendicular distance from the joint to its line of action (m). Opposing torques can balance during a loaded hold.</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>What does a surface channel measure?</h2>
+      <dl>
+        <dt>Motor unit · sEMG · crosstalk</dt>
+        <dd>A motor neuron and the fibers it supplies form one unit. A bipolar channel measures a local voltage difference. Nearby muscles can contribute. A single amplitude cannot identify force, fiber count or form.</dd>
+        <dt>Reference electrode · placement on paper</dt>
+        <dd>SENIAM: seated, elbow at 90°, forearm horizontal with its back down. Pair one third from elbow crease toward medial acromion, aligned with that line, centers 20 mm apart. Note fixation (e.g. tape) and separate wrist reference.</dd>
+        <dt>Amplitude · reference task</dt>
+        <dd>Rectify by taking absolute values. Smoothing a rectified trace yields an envelope. RMS = √mean(x²) for samples in a window. A longer window smooths changes. MVIC = maximal voluntary isometric contraction.</dd>
+      </dl>
+      <p class="formula">% of reference = 100 × task RMS / reference RMS</p>
+      <p>Match channel, gain, filtering and window. Name the task. Require a valid, positive denominator. A ratio above 100% is possible.</p>
+    </section>
+    <section>
+      <h2>What can invalidate a result?</h2>
+      <dl>
+        <dt>Acquisition</dt>
+        <dd>Analog anti-alias filtering before sampling. Sample above twice the retained upper frequency, with margin. Samples per window = rate (Hz) × duration (s). Check rest noise, flat peaks, motion spikes and refits.</dd>
+        <dt>IMU · relative angles</dt>
+        <dd>An inertial measurement unit can measure acceleration and rotation rate. Elbow flexion needs forearm and upper-arm directions; body-relative swing needs upper arm and torso. Match clocks before comparing events.</dd>
+        <dt>Scoring one visible cue</dt>
+        <dd>Sensitivity = caught / reference flags. Precision = caught / predicted flags. Accuracy = agreements / scored reps. If the denominator is zero, report undefined. Count uncertain reps separately. Reserve whole sets, sessions or people to match the claim.</dd>
+      </dl>
+    </section>
+  </main>
+  <footer>
+    <p>Paper study only. No body connections during wired work. Sources: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs">OpenStax §11.5</a>, <a href="http://seniam.org/bicepsbrachii.html">SENIAM</a>, <a href="https://cede.isek.org/faq/">CEDE</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7594523/">McManus et al.</a>, <a href="../RESOURCES.md">full index</a>.</p>
+    <nav><a href="../lessons/0001-elbow-torque.html">Start lessons</a><a href="../research/README.md">Course</a><a href="pilot.html">Experiment sheet →</a></nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 · Sampling a waveform</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <header>Signal quality / 05 <a href="../reference/field-guide.html">Field guide</a></header>
+  <main>
+    <h1>Can a fast signal look slow?</h1>
+    <p>Imagine taking ten readings per second. Two cosine waves start at their peaks. One completes three cycles per second (3 Hz), the other seven (7 Hz). Compare their first five samples.</p>
+    <figure>
+      <table>
+        <thead><tr><th scope="col">Time (s)</th><th scope="col">3 Hz</th><th scope="col">7 Hz</th></tr></thead>
+        <tbody>
+          <tr><td>0.0</td><td>1.00</td><td>1.00</td></tr>
+          <tr><td>0.1</td><td>−0.31</td><td>−0.31</td></tr>
+          <tr><td>0.2</td><td>−0.81</td><td>−0.81</td></tr>
+          <tr><td>0.3</td><td>0.81</td><td>0.81</td></tr>
+          <tr><td>0.4</td><td>0.31</td><td>0.31</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Illustration: cos(2π × frequency × time), unit amplitude, rounded to two decimals. Every sampled value agrees.</figcaption>
+    </figure>
+    <p>This ambiguity is <strong>aliasing</strong>. A raw waveform needs a sampling rate above twice the highest frequency you retain, with room for an analog filter to attenuate higher frequencies before conversion. Half the sampling rate is the Nyquist frequency.</p>
+    <section>
+      <h2>What could keep the 3 Hz wave while excluding the 7 Hz one at this sampling rate?</h2>
+      <details name="answer"><summary>Average the saved samples.</summary><p>Both lists are identical. Averaging the lists produces identical results.</p></details>
+      <details name="answer"><summary>Filter the stored samples.</summary><p>Any digital filter sees the same sequence in both cases. The ambiguity is already in the file.</p></details>
+      <details name="answer"><summary>Filter before sampling begins.</summary><p>Yes. A suitable analog low-pass filter can pass 3 Hz and strongly attenuate frequencies above the 5 Hz limit before digitization.</p></details>
+    </section>
+  </main>
+  <footer>
+    <p>Read <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7594523/">McManus et al., Figures 8 and 10</a>. Ask your tutor why a slow envelope and the raw trace may need different sample rates.</p>
+    <nav><a href="0004-reference.html">← 04 · Reference</a><a href="../research/signal/exercice02/README.md">Practice S02</a><a href="0006-relative-motion.html">06 · Motion →</a></nav>
+  </footer>
+</body>
+</html>
