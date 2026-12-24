@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 · Change the reference</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <header>Surface EMG / 04 <a href="../reference/field-guide.html">Field guide</a></header>
+  <main>
+    <h1>What counts as 100%?</h1>
+    <p>Keep one rep fixed at <strong>150 µV RMS</strong>. Compare it with the RMS of a standardized submaximal hold, using the same recording and processing settings. Predict what happens if you double the reference.</p>
+    <figure>
+      <label for="ref">Reference hold RMS · 100 to 300 µV</label>
+      <input id="ref" type="range" min="100" max="300" step="25" value="200">
+      <output for="ref" id="ratio">100 × 150 / 200 = 75.0%</output>
+      <figcaption>Fictional values. Move the slider or use the arrow keys. Only the denominator changes. The measured rep stays fixed.</figcaption>
+    </figure>
+    <p>The reference defines the scale. A value above 100% means the task exceeded that reference amplitude. Even the amplitude from a maximal voluntary isometric contraction (MVIC) may be exceeded in a different movement.</p>
+    <section>
+      <h2>At a 250 µV reference, what does the display support?</h2>
+      <details name="answer"><summary>60% of maximum elbow force</summary><p>There is no force measurement. The electrical relationship with force can be nonlinear and depends on the task.</p></details>
+      <details name="answer"><summary>60% of reference RMS amplitude</summary><p>Yes. Both sides of the division use the same voltage statistic. Add the reference task to the label.</p></details>
+      <details name="answer"><summary>60% of biceps fibers active</summary><p>The trace combines signals from multiple sources. The denominator contains a voltage, with no count of fibers.</p></details>
+    </section>
+  </main>
+  <footer>
+    <p>Compare <a href="https://cede.isek.org/collect-data/">CEDE methods 2 and 3</a> with <a href="https://www.bu.edu/nmrc/files/2010/04/022.pdf">Lawrence &amp; De Luca, Figure 1</a>. Ask your tutor for a reference that would invalidate the ratio.</p>
+    <nav><a href="0003-window-size.html">← 03 · RMS</a><a href="../research/semg/exercice03/README.md">Practice E03</a><a href="0005-sampling.html">05 · Sampling →</a></nav>
+  </footer>
+  <script>
+    const ref = document.querySelector("#ref");
+    const ratio = document.querySelector("#ratio");
+    ref.addEventListener("input", () => {
+      ratio.value = `100 × 150 / ${ref.value} = ${(15000 / ref.valueAsNumber).toFixed(1)}%`;
+    });
+  </script>
+</body>
+</html>

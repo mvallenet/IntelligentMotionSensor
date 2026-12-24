@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 · Local voltage</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <header>Surface EMG / 02 <a href="../reference/field-guide.html">Field guide</a></header>
+  <main>
+    <h1>What reaches the skin?</h1>
+    <p>A nerve impulse can trigger electrical activity in the muscle fibers supplied by that neuron. Together they form a <strong>motor unit</strong>. During a hold, active units keep firing. Their electrical signals overlap as they travel through tissue to the skin.</p>
+    <figure>
+      <svg viewBox="0 0 390 130" role="img" aria-label="Two contacts on the skin above overlapping muscle fibers. A is at 35 microvolts and B at 20, both against the same reference.">
+        <g stroke="currentColor" fill="none">
+          <path d="M12 52H378" stroke-width="2"/>
+          <path class="signal" d="M55 46H121M268 46H334" stroke-width="10"/>
+          <path d="M20 85Q150 48 370 86M20 99Q175 65 370 100M20 113Q190 80 370 114" stroke-width="2" opacity=".6"/>
+          <path class="load" d="M80 74L90 73L94 78L101 61L107 76L115 71L128 70M235 89L247 89L254 99L261 76L268 96L276 91L292 93" stroke-width="3"/>
+        </g>
+        <text class="signal" x="43" y="26">A · 35 µV</text>
+        <text class="signal" x="256" y="26">B · 20 µV</text>
+      </svg>
+      <figcaption>One fictional instant at two sensing contacts. Both values use the same electrical reference. One microvolt (µV) is a millionth of a volt.</figcaption>
+    </figure>
+    <p>A typical bipolar surface electromyography channel reports a voltage difference: <strong>A − B = 15 µV</strong> here. Nearby muscles can contribute too. This is called crosstalk. The difference alone cannot reveal which fibers produced it.</p>
+    <section>
+      <h2>A disturbance adds 10 µV equally to both contacts. What would an ideal subtraction report?</h2>
+      <details name="answer"><summary>It reports 25 µV.</summary><p>That would follow if only A rose. Write the new value of B too.</p></details>
+      <details name="answer"><summary>It reports 35 µV.</summary><p>Adding both changes counts them in the same direction. This channel subtracts B from A.</p></details>
+      <details name="answer"><summary>It reports 15 µV.</summary><p>Exactly: 45 − 30 = 15 µV. If one contact slips, the disturbance may differ at each contact and survive subtraction.</p></details>
+    </section>
+  </main>
+  <footer>
+    <p>Read <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7594523/">McManus et al. on differential detection</a> and <a href="https://cede.isek.org/faq/">CEDE on activation and amplitude</a>. Ask your tutor to change the disturbance on just one side.</p>
+    <nav><a href="0001-elbow-torque.html">← 01 · Torque</a><a href="../research/semg/exercice01/README.md">Practice E01</a><a href="0003-window-size.html">03 · RMS →</a></nav>
+  </footer>
+</body>
+</html>
